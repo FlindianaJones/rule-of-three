@@ -13,7 +13,7 @@
 collision_layer = 2
 script = ExtResource("1_kyqiw")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=286430517]
+[node name="Model" type="MeshInstance3D" parent="." unique_id=286430517]
 mesh = SubResource("BoxMesh_udsvs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1632139437 groups=["Player"]]
@@ -31,3 +31,6 @@ spring_length = 3.5
 
 [node name="Camera3D" type="Camera3D" parent="Pivot/SpringArm3D" unique_id=446784952]
 script = ExtResource("2_gntrk")
+
+[node name="RollPivot" type="Node3D" parent="." unique_id=542132703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.5)
