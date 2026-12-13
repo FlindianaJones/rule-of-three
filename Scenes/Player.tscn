@@ -9,6 +9,14 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_kyqiw"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ergy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u4bcl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_myb0b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jp8b5"]
+
 [node name="Player" type="CharacterBody3D" unique_id=1004737373]
 collision_layer = 2
 script = ExtResource("1_kyqiw")
@@ -16,7 +24,7 @@ script = ExtResource("1_kyqiw")
 [node name="Model" type="MeshInstance3D" parent="." unique_id=286430517]
 mesh = SubResource("BoxMesh_udsvs")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1632139437 groups=["Player"]]
+[node name="ModelCollision" type="CollisionShape3D" parent="." unique_id=1632139437 groups=["Player"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00028765202, 0)
 shape = SubResource("BoxShape3D_gaftu")
 
@@ -32,5 +40,47 @@ spring_length = 3.5
 [node name="Camera3D" type="Camera3D" parent="Pivot/SpringArm3D" unique_id=446784952]
 script = ExtResource("2_gntrk")
 
-[node name="RollPivot" type="Node3D" parent="." unique_id=542132703]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.5)
+[node name="LeftCheck" type="Area3D" parent="." unique_id=490072873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftCheck" unique_id=388627636]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+shape = SubResource("BoxShape3D_0ergy")
+
+[node name="RightCheck" type="Area3D" parent="." unique_id=1368211221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightCheck" unique_id=1396276263]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+shape = SubResource("BoxShape3D_u4bcl")
+
+[node name="ForwardCheck" type="Area3D" parent="." unique_id=1255399387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ForwardCheck" unique_id=1999873587]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+shape = SubResource("BoxShape3D_myb0b")
+
+[node name="BackCheck" type="Area3D" parent="." unique_id=705779974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BackCheck" unique_id=1888227728]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+shape = SubResource("BoxShape3D_jp8b5")
+
+[connection signal="area_entered" from="LeftCheck" to="." method="OnLeftCheckAreaEntered"]
+[connection signal="area_exited" from="LeftCheck" to="." method="OnLeftCheckAreaExited"]
+[connection signal="body_entered" from="LeftCheck" to="." method="OnLeftCheckBodyEntered"]
+[connection signal="body_exited" from="LeftCheck" to="." method="OnLeftCheckBodyExited"]
+[connection signal="area_entered" from="RightCheck" to="." method="OnRightCheckAreaEntered"]
+[connection signal="area_exited" from="RightCheck" to="." method="OnRightCheckAreaExited"]
+[connection signal="body_entered" from="RightCheck" to="." method="OnRightCheckBodyEntered"]
+[connection signal="body_exited" from="RightCheck" to="." method="OnRightCheckBodyExited"]
+[connection signal="area_entered" from="ForwardCheck" to="." method="OnForwardCheckAreaEntered"]
+[connection signal="area_exited" from="ForwardCheck" to="." method="OnForwardCheckAreaExited"]
+[connection signal="body_entered" from="ForwardCheck" to="." method="OnForwardCheckBodyEntered"]
+[connection signal="body_exited" from="ForwardCheck" to="." method="OnForwardCheckBodyExited"]
+[connection signal="area_entered" from="BackCheck" to="." method="OnBackCheckAreaEntered"]
+[connection signal="area_exited" from="BackCheck" to="." method="OnBackCheckAreaExited"]
+[connection signal="body_entered" from="BackCheck" to="." method="OnBackCheckBodyEntered"]
+[connection signal="body_exited" from="BackCheck" to="." method="OnBackCheckBodyExited"]
