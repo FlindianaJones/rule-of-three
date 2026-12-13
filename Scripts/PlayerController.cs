@@ -112,27 +112,24 @@ public partial class PlayerController : CharacterBody3D
 			{
 				Rolling = RollType.Right;
 				RollTarget = new(Model.Rotation.X, Model.Rotation.Y, Model.Rotation.Z - (float)Math.PI / 2);
-				RollStart = new(Model.Rotation.X, Model.Rotation.Y, Model.Rotation.Z);
-				RollStartTime = Time.GetTicksMsec();
 			}
 			else if (Input.IsActionJustPressed("roll_left") && !LeftCheck)
 			{
 				Rolling = RollType.Left;
 				RollTarget = new(Model.Rotation.X, Model.Rotation.Y, Model.Rotation.Z + (float)Math.PI / 2);
-				RollStart = new(Model.Rotation.X, Model.Rotation.Y, Model.Rotation.Z);
-				RollStartTime = Time.GetTicksMsec();
 			}
 			else if (Input.IsActionJustPressed("roll_forward") && !ForwardCheck)
 			{
 				Rolling = RollType.Forward;
 				RollTarget = new(Model.Rotation.X - (float)Math.PI / 2, Model.Rotation.Y, Model.Rotation.Z);
-				RollStart = new(Model.Rotation.X, Model.Rotation.Y, Model.Rotation.Z);
-				RollStartTime = Time.GetTicksMsec();
 			}
 			else if (Input.IsActionJustPressed("roll_back") && !BackCheck)
 			{
 				Rolling = RollType.Back;
 				RollTarget = new(Model.Rotation.X + (float)Math.PI / 2, Model.Rotation.Y, Model.Rotation.Z);
+			}
+			if (Rolling != RollType.None)
+			{
 				RollStart = new(Model.Rotation.X, Model.Rotation.Y, Model.Rotation.Z);
 				RollStartTime = Time.GetTicksMsec();
 			}
@@ -149,7 +146,7 @@ public partial class PlayerController : CharacterBody3D
 			double x = Time.GetTicksMsec() - RollStartTime;
 			// This is NOT what the math promised; I suspect the math didn't survive contact with floating point precision. (-1.326 would have been what the math indicated)
 			// But that led to the roll being imperceptible, so increased by 50% which looked better.
-			double height = (-1.989 / 100000) * Mathf.Pow(x - 125, 2) + (1 / Math.Sqrt(2) - 0.5);
+			double height = -1.989 / 100000 * Mathf.Pow(x - 125, 2) + (1 / Math.Sqrt(2) - 0.5);
 			switch(Rolling)
 			{
 				case RollType.Right:
